@@ -2,7 +2,7 @@ import type { FC } from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { useAnchors, usePalette, type SceneProps } from "../../scene-kit";
 import { alpha, theme } from "../../theme";
-import { RoughLabel } from "./RoughLabel";
+import { SceneLabel } from "./SceneLabel";
 
 /** 固定大小的触点与双圈淡出，表现真实操作且不挤动 App 布局。 */
 const TapIndicator: FC<{ frame: number; atFrame: number; x: number; y: number; color: string }> = ({ frame, atFrame, x, y, color }) => {
@@ -45,7 +45,7 @@ export const CommerceOpening: FC<SceneProps> = ({ leadFrames, audioFrames }) => 
   ];
   return (
     <AbsoluteFill style={{ backgroundColor: palette.bg }}>
-      <RoughLabel section={1} title="开场 · 模拟购物 App 操作" />
+      <SceneLabel section={0} title="从商城订单查起" />
       <div style={{ position: "absolute", inset: 0, opacity: storyOut }}>
         <div style={{ position: "absolute", left: 350, top: 183, width: 430, height: 700, borderRadius: 39, backgroundColor: theme.deepBg, border: `2px solid ${palette.surfaceBorder}`, padding: 12, boxSizing: "border-box", boxShadow: `0 16px 55px ${alpha(theme.deepBg, 0.42)}` }}>
           <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", borderRadius: 28, backgroundColor: theme.text, color: palette.bg }}>

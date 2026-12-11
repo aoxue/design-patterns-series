@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { CodeCard } from "../../components/CodeCard";
 import { useAnchors, usePalette, type SceneProps } from "../../scene-kit";
 import { alpha, theme } from "../../theme";
-import { RoughLabel } from "./RoughLabel";
+import { SceneLabel } from "./SceneLabel";
 
 export const ChannelRouting: FC<SceneProps> = ({ leadFrames, audioFrames }) => {
   const { frame, atWord, fadeAt } = useAnchors(leadFrames, audioFrames);
@@ -14,7 +14,7 @@ export const ChannelRouting: FC<SceneProps> = ({ leadFrames, audioFrames }) => {
   const factoryAt = atWord("创建方法");
   return (
     <AbsoluteFill style={{ backgroundColor: palette.bg }}>
-      <RoughLabel section={2} title="重构片段 · 先找流程，再创建网关" />
+      <SceneLabel section={2} title="先找流程，再创建网关" />
       <div style={{ position: "absolute", left: 100, right: 100, top: 210 }}>
         <h1 style={{ fontSize: 48, margin: "0 0 33px" }}>请求怎么找到渠道？</h1>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 38 }}>

@@ -2,7 +2,7 @@ import type { FC } from "react";
 import { AbsoluteFill } from "remotion";
 import { useAnchors, usePalette, type SceneProps } from "../../scene-kit";
 import { alpha, theme } from "../../theme";
-import { RoughLabel } from "./RoughLabel";
+import { SceneLabel } from "./SceneLabel";
 
 // 取自 PaymentEvolutionDemo 的真实控制台输出，见 target/ep02-rough-run.txt。
 const incidentOutput = [
@@ -19,7 +19,7 @@ export const IncidentReplay: FC<SceneProps> = ({ leadFrames, audioFrames }) => {
   const entriesAt = atWord("两个入口");
   return (
     <AbsoluteFill style={{ backgroundColor: palette.bg }}>
-      <RoughLabel section={1} title="开场 · 本地复现" />
+      <SceneLabel section={1} title="本地复现" />
       <div style={{ position: "absolute", left: 125, right: 125, top: 225 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 35 }}>
           <h1 style={{ fontSize: 48, margin: 0 }}>同一笔订单，两个结果</h1>

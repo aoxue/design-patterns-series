@@ -2,7 +2,7 @@ import type { FC } from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { useAnchors, usePalette, type SceneProps } from "../../scene-kit";
 import { alpha, theme } from "../../theme";
-import { RoughLabel } from "./RoughLabel";
+import { SceneLabel } from "./SceneLabel";
 
 /** 金句首屏与预告后的回屏使用相同排版，保留阅读停顿。 */
 const FactoryQuote: FC<{ opacity?: number }> = ({ opacity = 1 }) => {
@@ -17,7 +17,7 @@ const FactoryQuote: FC<{ opacity?: number }> = ({ opacity = 1 }) => {
 
 export const FactorySummary: FC<SceneProps> = () => (
   <AbsoluteFill style={{ backgroundColor: theme.deepBg, justifyContent: "center", alignItems: "center" }}>
-    <RoughLabel section={3} title="结尾 · 一句话带走" />
+    <SceneLabel section={6} title="一句话带走" />
     <FactoryQuote />
   </AbsoluteFill>
 );
@@ -33,7 +33,7 @@ export const FactoryRecap: FC<SceneProps> = ({ leadFrames, audioFrames }) => {
   const checkedAt = atWord("验证三个渠道");
   return (
     <AbsoluteFill style={{ backgroundColor: palette.bg }}>
-      <RoughLabel section={3} title="结尾 · 接入步骤速记" />
+      <SceneLabel section={6} title="接入步骤速记" />
       <div style={{ position: "absolute", top: 255, left: 125, right: 125 }}>
         <h1 style={{ textAlign: "center", fontSize: 53, margin: "0 0 55px" }}>云闪付，怎么接进来？</h1>
         <div style={{ display: "flex", gap: 31 }}>
@@ -64,7 +64,7 @@ export const StrategyTeaser: FC<SceneProps> = ({ leadFrames, audioFrames }) => {
   const quoteOpacity = interpolate(frame, [speechEnd + 5, speechEnd + 23], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ backgroundColor: theme.deepBg }}>
-      <RoughLabel section={3} title="结尾 · 下期预告与金句回屏" />
+      <SceneLabel section={6} title="下期预告与金句回屏" />
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 26, opacity: teaserOpacity }}>
         <div style={{ color: theme.textMuted, fontSize: 28 }}>本期，替换支付网关</div>
         <div style={{ opacity: fadeAt(nextAt), color: palette.primaryBright, fontSize: 41 }}>下期，替换算价规则</div>

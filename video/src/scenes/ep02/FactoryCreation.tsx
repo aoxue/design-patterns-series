@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { CodeCard, type CodeLine } from "../../components/CodeCard";
 import { useAnchors, usePalette, type SceneProps } from "../../scene-kit";
 import { alpha, theme } from "../../theme";
-import { RoughLabel } from "./RoughLabel";
+import { SceneLabel } from "./SceneLabel";
 
 const alipayCode: CodeLine[] = [
   { segs: [{ text: "final class AlipayWorkflow extends PaymentWorkflow {" }] },
@@ -14,7 +14,7 @@ const alipayCode: CodeLine[] = [
   { segs: [{ text: "}" }] },
 ];
 
-/** 让父流程和子类创建在同一镜内可追踪，供跳过前文的粗样观看者理解。 */
+/** 沿退款调用展示父类流程如何取得子类创建的网关。 */
 export const FactoryCreation: FC<SceneProps> = ({ leadFrames, audioFrames }) => {
   const { frame, atWord, fadeAt } = useAnchors(leadFrames, audioFrames);
   const palette = usePalette();
@@ -31,7 +31,7 @@ export const FactoryCreation: FC<SceneProps> = ({ leadFrames, audioFrames }) => 
   ];
   return (
     <AbsoluteFill style={{ backgroundColor: palette.bg }}>
-      <RoughLabel section={2} title="重构片段 · 子类决定创建" />
+      <SceneLabel section={2} title="子类决定创建" />
       <div style={{ position: "absolute", left: 95, right: 95, top: 215 }}>
         <h1 style={{ fontSize: 46, margin: "0 0 28px" }}>流程留在父类，创建交给渠道子类</h1>
         <div style={{ display: "grid", gridTemplateColumns: "1080px 1fr", gap: 30 }}>
