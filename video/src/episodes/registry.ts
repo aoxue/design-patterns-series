@@ -3,6 +3,7 @@ import type { SceneProps } from "../scene-kit";
 import type { ShotData } from "../data";
 import type { Category } from "../theme";
 import * as EP01 from "./EP01";
+import * as EP02 from "./EP02";
 
 /**
  * 一期视频的完整注册信息：加新期 = 在 src/episodes/ 建同名模块（导出
@@ -26,7 +27,7 @@ export interface EpisodeModule {
 }
 
 /** 期注册表：静态 import，逐期追加 */
-export const EPISODES: EpisodeModule[] = [EP01];
+export const EPISODES: EpisodeModule[] = [EP01, EP02];
 
 /** 按期号取期模块；注册表里没有视为工程错误，直接抛出 */
 export const getEpisode = (id: string): EpisodeModule => {
